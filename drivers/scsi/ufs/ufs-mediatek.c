@@ -3003,7 +3003,7 @@ int ufs_mtk_pltfrm_suspend(struct device *dev)
 
 #if defined(CONFIG_UFSFEATURE)
 	if (ufsf->hba)
-		ufsf_suspend(ufsf);
+		ufsf_suspend(ufsf, true);
 #endif
 
 	/* Check if shutting down */
@@ -3072,7 +3072,7 @@ int ufs_mtk_pltfrm_runtime_suspend(struct device *dev)
 	struct ufsf_feature *ufsf = ufs_mtk_get_ufsf(hba);
 
 	if (ufsf->hba)
-		ufsf_suspend(ufsf);
+		ufsf_suspend(ufsf, false);
 #endif
 
 	if (ufshcd_is_auto_hibern8_supported(hba)) {
@@ -3129,7 +3129,7 @@ void ufs_mtk_shutdown(struct platform_device *pdev)
 	struct ufsf_feature *ufsf = ufs_mtk_get_ufsf(hba);
 
 	if (ufsf->hba)
-		ufsf_suspend(ufsf);
+		ufsf_suspend(ufsf, false);
 #endif
 
 	/*

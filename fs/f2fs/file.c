@@ -4723,7 +4723,7 @@ static int f2fs_defragment_range(struct f2fs_sb_info *sbi,
 	total = 0;
 
 #ifdef CONFIG_DEVICE_XCOPY
-	if (sbi->device_copy_enable && f2fs_post_read_required(inode)) {
+	if (sbi->device_copy_enable && f2fs_encrypted_file(inode)) {
 		domain = BLK_MAX_COPY_RANGE << 1;
 		total = map.m_len;
 		i = 0;
@@ -4884,7 +4884,7 @@ static int f2fs_ioc_defragment(struct file *filp, unsigned long arg)
 							sizeof(range)))
 		return -EFAULT;
 #ifdef CONFIG_DEVICE_XCOPY
-	if (sbi->device_copy_enable && f2fs_post_read_required(inode)) {
+	if (sbi->device_copy_enable && f2fs_encrypted_file(inode)) {
 		err = f2fs_sync_file(filp, 0, LLONG_MAX, 1);
 		if(err < 0) {
 			pr_info("%s xcopy fdatasync failed!\n", __func__);
